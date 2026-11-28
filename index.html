@@ -25,7 +25,7 @@ function save(n){draw(n,function(c){c.toBlob(function(b){var a=document.createEl
 $("i1").onclick=function(){save(192)};$("i2").onclick=function(){save(512)};
 if(matchMedia("(display-mode: standalone)").matches||/app=1/.test(location.search)){$("m").textContent="단어장을 여는 중…";location.replace(T)}
 else{var t=new Image();t.onload=function(){$("m").textContent="크롬 ⋮ → 홈 화면에 추가 → 설치를 눌러요."};
-t.onerror=function(){$("m").textContent="아이콘 파일이 아직 없어요. 두 버튼을 눌러 받은 뒤 GitHub에 올려 주세요.";$("i1").className="";$("i2").className=""};t.src="icon-512.png?"+Date.now()}
+t.onerror=function(){$("m").textContent="아이콘 파일이 아직 없어요. 두 버튼을 눌러 받은 뒤 GitHub에 올려 주세요.";$("i1").className="";$("i2").className=""};t.src="icon-512%20(1).png?"+Date.now()}
 var d;addEventListener("beforeinstallprompt",function(e){e.preventDefault();d=e;$("ib").className=""});
 $("ib").onclick=function(){d&&d.prompt()};
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
