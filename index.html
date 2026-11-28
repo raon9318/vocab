@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영단어</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#121B33">
+<style>
+body{margin:0;background:#121B33;color:#F3EBD6;font:16px/1.6 sans-serif;text-align:center;padding:40px 20px}
+button{display:block;width:100%;max-width:400px;margin:14px auto 0;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700;background:#EBD08C;color:#121B33}
+.h{display:none}
+</style></head><body>
+<canvas id="c" width="192" height="192" style="border-radius:40px"></canvas>
+<h1>영단어</h1>
+<p id="m">설치 준비 중…</p>
+<button id="i1" class="h">아이콘 1 받기</button>
+<button id="i2" class="h">아이콘 2 받기</button>
+<button id="ib" class="h">앱으로 설치하기</button>
+<script>
+var T="https://claude.ai/artifact/FhVH3jTMusXs4KKs9H6ZaA";
+var S='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBD08C"/><stop offset="1" stop-color="#B0893C"/></linearGradient></defs><rect width="64" height="64" fill="#121B33"/><g transform="translate(32 32) scale(.82) translate(-32 -30)" fill="none" stroke="url(#g)" stroke-width="2.2" stroke-linejoin="round"><path d="M14 26c6-2 12-1.5 18 2v19c-6-3.5-12-4-18-2z"/><path d="M50 26c-6-2-12-1.5-18 2v19c6-3.5 12-4 18-2z"/><path d="M32 9.5l1.7 4.6 4.6 1.7-4.6 1.7L32 22.1l-1.7-4.6-4.6-1.7 4.6-1.7z" fill="url(#g)" stroke="none"/></g></svg>';
+var $=function(i){return document.getElementById(i)};
+function draw(n,cb){var c=document.createElement("canvas");c.width=c.height=n;var im=new Image();im.onload=function(){c.getContext("2d").drawImage(im,0,0,n,n);cb(c)};im.src="data:image/svg+xml,"+encodeURIComponent(S)}
+draw(192,function(c){$("c").getContext("2d").drawImage(c,0,0)});
+function save(n){draw(n,function(c){c.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="icon-"+n+".png";document.body.appendChild(a);a.click()},"image/png")})}
+$("i1").onclick=function(){save(192)};$("i2").onclick=function(){save(512)};
+if(matchMedia("(display-mode: standalone)").matches||/app=1/.test(location.search)){$("m").textContent="단어장을 여는 중…";location.replace(T)}
+else{var t=new Image();t.onload=function(){$("m").textContent="크롬 ⋮ → 홈 화면에 추가 → 설치를 눌러요."};
+t.onerror=function(){$("m").textContent="아이콘 파일이 아직 없어요. 두 버튼을 눌러 받은 뒤 GitHub에 올려 주세요.";$("i1").className="";$("i2").className=""};t.src="icon-512.png?"+Date.now()}
+var d;addEventListener("beforeinstallprompt",function(e){e.preventDefault();d=e;$("ib").className=""});
+$("ib").onclick=function(){d&&d.prompt()};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
